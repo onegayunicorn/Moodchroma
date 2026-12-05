@@ -1,0 +1,7 @@
+﻿File,Location,Purpose
+index.html,/index.html,Main entry point with injected PWA handlers
+manifest.webmanifest,/manifest.webmanifest,Web App Manifest configuration
+sw.js,/sw.js,Offline service worker
+icon-192.png,/icon-192.png,192×192 PNG app icon
+icon-512.png,/icon-512.png,512×512 PNG app icon (standard & maskable)
+styles.css / main.js,Referenced paths,Your existing assets

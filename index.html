@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f5f1">
+  <title data-i18n="app.title">MoodChroma — Mood & color journal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="brandHome" type="button" data-i18n-aria-label="app.homeLabel" aria-label="Go to dashboard">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-copy"><strong>MoodChroma</strong><small data-i18n="app.tagline">A little more in tune</small></span>
+      </button>
+      <div class="topbar-actions">
+        <span class="status-chip"><span class="status-dot" aria-hidden="true"></span><span id="topStatus"></span></span>
+        <a class="icon-button github-link" id="githubProfileLink" href="https://github.com/onegayunicorn" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="app.githubLabel" data-i18n-title="app.githubLabel" aria-label="Visit OneGayUnicorn on GitHub" title="Visit OneGayUnicorn on GitHub">
+          <img class="github-avatar" id="githubAvatar" src="https://github.com/onegayunicorn.png?size=96" alt="" aria-hidden="true" referrerpolicy="no-referrer" hidden>
+          <svg class="github-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297a12 12 0 0 0-3.793 23.35c.6.112.82-.26.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.755-1.333-1.755-1.09-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.833 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.3-5.467-1.332-5.467-5.931 0-1.31.467-2.381 1.236-3.221-.124-.303-.536-1.524.118-3.176 0 0 1.008-.322 3.3 1.23a11.5 11.5 0 0 1 6.004 0c2.292-1.552 3.297-1.23 3.297-1.23.656 1.653.244 2.873.12 3.176.77.84 1.234 1.911 1.234 3.221 0 4.61-2.807 5.628-5.479 5.921.43.372.814 1.102.814 2.222 0 1.606-.014 2.903-.014 3.297 0 .32.216.694.825.576A12.001 12.001 0 0 0 12 .297"/></svg>
+        </a>
+        <button class="icon-button" id="headerSettingsBtn" type="button" data-i18n-aria-label="nav.settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.8 7.8 0 0 1-1.6.9l-.3 1.5h-3l-.3-1.5a7.8 7.8 0 0 1-1.6-.9l-1.4.5-1.5-2.6 1.1-.9a7 7 0 0 1 0-1.8l-1.1-.9 1.5-2.6 1.4.5a7.8 7.8 0 0 1 1.6-.9l.3-1.5h3l.3 1.5a7.8 7.8 0 0 1 1.6.9l1.4-.5 1.5 2.6-1.1.9a7 7 0 0 1 0 1.8Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="app-layout">
+      <aside class="sidebar">
+        <p class="nav-caption" data-i18n="nav.workspace">Your space</p>
+        <nav class="side-nav" data-i18n-aria-label="nav.label" aria-label="Main navigation">
+          <button class="nav-item is-active" type="button" data-view="dashboard" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 12 5l8 7.5"/><path d="M6.5 11v8h11v-8M10 19v-5h4v5"/></svg><span data-i18n="nav.dashboard">Overview</span>
+          </button>
+          <button class="nav-item" type="button" data-view="journal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h11a1.5 1.5 0 0 1 1.5 1.5v13H8a2 2 0 0 1-2-2V6.5A2 2 0 0 1 8 4.5Z"/><path d="M6 17.5a2 2 0 0 1 2-2h11.5M10 8.5h6M10 11.5h6"/></svg><span data-i18n="nav.journal">Mood journal</span>
+          </button>
+          <button class="nav-item" type="button" data-view="coach">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 3v-3H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/><path d="M8 10h8M8 13h5"/></svg><span data-i18n="nav.coach">AI coach</span>
+          </button>
+          <button class="nav-item" type="button" data-view="settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.8 7.8 0 0 1-1.6.9l-.3 1.5h-3l-.3-1.5a7.8 7.8 0 0 1-1.6-.9l-1.4.5-1.5-2.6 1.1-.9a7 7 0 0 1 0-1.8l-1.1-.9 1.5-2.6 1.4.5a7.8 7.8 0 0 1 1.6-.9l.3-1.5h3l.3 1.5a7.8 7.8 0 0 1 1.6.9l1.4-.5 1.5 2.6-1.1.9a7 7 0 0 1 0 1.8Z"/></svg><span data-i18n="nav.settings">Settings</span>
+          </button>
+        </nav>
+        <div class="sidebar-note">
+          <span class="note-mark" aria-hidden="true"></span>
+          <p data-i18n="privacy.sidebarNote">Your reflections stay yours. AI insights are on demand.</p>
+        </div>
+        <div class="sidebar-footer"><span class="mini-status-dot" aria-hidden="true"></span><span data-i18n="app.localFirst">Private by design</span></div>
+      </aside>
+
+      <nav class="mobile-nav" data-i18n-aria-label="nav.label" aria-label="Main navigation">
+        <button class="mobile-nav-item is-active" type="button" data-view="dashboard" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 12 5l8 7.5"/><path d="M6.5 11v8h11v-8M10 19v-5h4v5"/></svg><span data-i18n="nav.dashboard">Overview</span></button>
+        <button class="mobile-nav-item" type="button" data-view="journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h11a1.5 1.5 0 0 1 1.5 1.5v13H8a2 2 0 0 1-2-2V6.5A2 2 0 0 1 8 4.5Z"/><path d="M6 17.5a2 2 0 0 1 2-2h11.5M10 8.5h6M10 11.5h6"/></svg><span data-i18n="nav.journal">Journal</span></button>
+        <button class="mobile-nav-item" type="button" data-view="coach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 3v-3H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/><path d="M8 10h8M8 13h5"/></svg><span data-i18n="nav.coach">AI coach</span></button>
+        <button class="mobile-nav-item" type="button" data-view="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.8 7.8 0 0 1-1.6.9l-.3 1.5h-3l-.3-1.5a7.8 7.8 0 0 1-1.6-.9l-1.4.5-1.5-2.6 1.1-.9a7 7 0 0 1 0-1.8l-1.1-.9 1.5-2.6 1.4.5a7.8 7.8 0 0 1 1.6-.9l.3-1.5h3l.3 1.5a7.8 7.8 0 0 1 1.6.9l1.4-.5 1.5 2.6-1.1.9a7 7 0 0 1 0 1.8Z"/></svg><span data-i18n="nav.settings">Settings</span></button>
+      </nav>
+
+      <main class="main-content" id="mainContent">
+        <section class="view-panel" id="dashboardView" data-view-panel="dashboard">
+          <div class="page-heading">
+            <div><p class="eyebrow" data-i18n="dashboard.eyebrow">A check-in with yourself</p><h1 data-i18n="dashboard.title">Your mood, in color.</h1><p class="page-subtitle" data-i18n="dashboard.subtitle">Notice the moment. Find a small next step.</p></div>
+            <div class="date-stamp"><span class="date-spark" aria-hidden="true"></span><span id="dayLabel"></span></div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="primary-column">
+              <article class="card snapshot-card">
+                <div class="card-heading snapshot-heading"><div><p class="eyebrow" data-i18n="state.eyebrow">A gentle snapshot</p><h2 data-i18n="state.title">How things feel right now</h2></div><span class="demo-badge"><span class="mini-status-dot" aria-hidden="true"></span><span id="stateStatus"></span></span></div>
+                <div class="snapshot-body">
+                  <div class="snapshot-copy"><span class="current-mood-label" data-i18n="state.sampleLabel">Sample signal</span><h3 id="currentMoodName"></h3><p id="currentMoodCaption" class="muted-copy"></p><button class="button button-quiet" id="dashboardAnalyzeBtn" type="button"><span data-i18n="state.analyze">Explore this snapshot</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>
+                  <div class="chroma-orb" aria-hidden="true"><span class="orb-ring ring-one"></span><span class="orb-ring ring-two"></span><span class="orb-core"></span></div>
+                </div>
+                <div class="metric-grid">
+                  <div class="metric"><div class="metric-label"><span data-i18n="metrics.valence">Mood tone</span><strong id="metricValence">—</strong></div><div class="metric-track"><span id="barValence" class="metric-fill"></span></div></div>
+                  <div class="metric"><div class="metric-label"><span data-i18n="metrics.energy">Energy</span><strong id="metricEnergy">—</strong></div><div class="metric-track"><span id="barEnergy" class="metric-fill"></span></div></div>
+                  <div class="metric"><div class="metric-label"><span data-i18n="metrics.focus">Focus</span><strong id="metricFocus">—</strong></div><div class="metric-track"><span id="barFocus" class="metric-fill"></span></div></div>
+                  <div class="metric"><div class="metric-label"><span data-i18n="metrics.stress">Stress</span><strong id="metricStress">—</strong></div><div class="metric-track"><span id="barStress" class="metric-fill"></span></div></div>
+                </div>
+                <p class="disclaimer" data-i18n="state.disclaimer">Illustrative demo values, not measured brain data or a health assessment.</p>
+              </article>
+
+              <article class="card signal-card">
+                <div class="card-heading"><div><p class="eyebrow" data-i18n="signal.eyebrow">Signal lab</p><h2 data-i18n="signal.title">Brainwave preview</h2></div><span class="signal-tag" data-i18n="signal.demoTag">SIMULATED</span></div>
+                <div class="wave-panel" aria-hidden="true"><svg class="wave-svg" viewBox="0 0 680 110" preserveAspectRatio="none"><path class="wave-line wave-a" d="M0 55 C22 16 34 91 58 54 S95 37 116 55 151 75 176 54 204 9 226 54 253 90 279 55 308 36 334 55 365 81 391 54 420 18 444 55 473 94 501 55 530 29 557 55 591 79 614 53 644 35 680 55"/><path class="wave-line wave-b" d="M0 55 C20 63 43 42 64 55 S108 66 128 55 174 45 197 55 242 65 264 54 310 43 332 55 376 68 399 54 442 41 465 55 508 68 530 54 575 43 598 55 644 65 680 53"/></svg></div>
+                <div class="band-grid">
+                  <div class="band-row"><span data-i18n="bands.alpha">Alpha</span><div class="band-track"><span id="bandAlpha"></span></div><strong id="bandAlphaValue">—</strong></div>
+                  <div class="band-row"><span data-i18n="bands.beta">Beta</span><div class="band-track"><span id="bandBeta"></span></div><strong id="bandBetaValue">—</strong></div>
+                  <div class="band-row"><span data-i18n="bands.theta">Theta</span><div class="band-track"><span id="bandTheta"></span></div><strong id="bandThetaValue">—</strong></div>
+                  <div class="band-row"><span data-i18n="bands.gamma">Gamma</span><div class="band-track"><span id="bandGamma"></span></div><strong id="bandGammaValue">—</strong></div>
+                </div>
+                <div class="signal-footer"><p id="signalStatusText"></p><div class="button-pair"><button class="button button-secondary button-small" id="toggleSignalBtn" type="button"><span id="signalToggleLabel"></span></button><button class="text-button" id="signalInfoBtn" type="button" data-i18n="signal.learnMore">About device support</button></div></div>
+              </article>
+
+              <article class="card checkin-card">
+                <div class="card-heading"><div><p class="eyebrow" data-i18n="checkin.eyebrow">Your words matter most</p><h2 data-i18n="checkin.title">Take a moment to check in</h2></div><span class="card-step" data-i18n="checkin.optional">No perfect answer</span></div>
+                <div class="mood-options" role="group" data-i18n-aria-label="checkin.moodPrompt" aria-label="Choose a mood">
+                  <button class="mood-option" type="button" data-mood="calm" aria-pressed="false"><span class="mood-dot mood-calm"></span><span data-i18n="moods.calm">Calm</span></button>
+                  <button class="mood-option" type="button" data-mood="focused" aria-pressed="false"><span class="mood-dot mood-focused"></span><span data-i18n="moods.focused">Focused</span></button>
+                  <button class="mood-option" type="button" data-mood="uplifted" aria-pressed="false"><span class="mood-dot mood-uplifted"></span><span data-i18n="moods.uplifted">Uplifted</span></button>
+                  <button class="mood-option" type="button" data-mood="stressed" aria-pressed="false"><span class="mood-dot mood-stressed"></span><span data-i18n="moods.stressed">Stressed</span></button>
+                  <button class="mood-option" type="button" data-mood="low" aria-pressed="false"><span class="mood-dot mood-low"></span><span data-i18n="moods.low">Low energy</span></button>
+                  <button class="mood-option" type="button" data-mood="anxious" aria-pressed="false"><span class="mood-dot mood-anxious"></span><span data-i18n="moods.anxious">Anxious</span></button>
+                </div>
+                <label class="field-label" for="moodNote"><span class="field-label-text" data-i18n="checkin.noteLabel">Anything you want to remember?</span><span class="optional-mark" data-i18n="checkin.optionalMark">Optional</span></label>
+                <textarea id="moodNote" class="text-area" rows="2" maxlength="280" data-i18n-placeholder="checkin.notePlaceholder" placeholder="A small note for your future self…"></textarea>
+                <div class="checkin-footer"><p class="micro-copy" data-i18n="checkin.privateNote">Your note stays out of AI summaries.</p><button class="button button-primary" id="saveCheckinBtn" type="button" disabled><span data-i18n="checkin.save">Save check-in</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button></div>
+              </article>
+
+              <article class="card recent-card">
+                <div class="card-heading"><div><p class="eyebrow" data-i18n="timeline.eyebrow">A few recent moments</p><h2 data-i18n="timeline.title">Recent check-ins</h2></div><button class="text-button" type="button" data-view="journal" data-i18n="timeline.seeAll">See journal</button></div>
+                <div class="entry-list compact-list" id="dashboardTimeline"></div>
+                <div class="empty-state compact-empty" id="dashboardEmpty" hidden><p data-i18n="timeline.empty">Your next check-in will appear here.</p></div>
+              </article>
+            </div>
+
+            <aside class="secondary-column">
+              <article class="card rhythm-card">
+                <div class="card-heading"><div><p class="eyebrow" data-i18n="rhythm.eyebrow">A soft look back</p><h2 data-i18n="rhythm.title">Your week at a glance</h2></div><span class="week-chip" data-i18n="rhythm.days">7 days</span></div>
+                <div class="week-chart" id="weekChart" role="img" data-i18n-aria-label="rhythm.chartLabel" aria-label="Mood check-ins over the last seven days"></div>
+                <p class="chart-insight" id="trendInsight"></p>
+              </article>
+
+              <article class="card palette-card">
+                <div class="card-heading"><div><p class="eyebrow" data-i18n="palette.eyebrow">Color follows your choice</p><h2 data-i18n="palette.title">Mood-tuned colors</h2></div><span class="palette-preview" id="palettePreview" aria-hidden="true"></span></div>
+                <p class="palette-description" id="paletteDescription"></p>
+                <div class="palette-list" id="paletteList" role="group" data-i18n-aria-label="palette.chooseLabel" aria-label="Choose a color palette"></div>
+                <label class="switch-row" for="autoPaletteDashboard"><span><strong data-i18n="palette.autoTitle">Adapt to check-ins</strong><small data-i18n="palette.autoDescription">Use the color mood you save</small></span><input id="autoPaletteDashboard" class="switch-input" type="checkbox"><span class="switch-ui" aria-hidden="true"></span></label>
+              </article>
+
+              <article class="card tip-card">
+                <div class="tip-icon" aria-hidden="true"><span></span><span></span><span></span></div>
+                <p class="eyebrow" data-i18n="tip.eyebrow">A gentle idea</p><p class="tip-copy" id="dashboardTip"></p>
+                <button class="button button-quiet" id="dashboardTipsBtn" type="button"><span data-i18n="tip.getPersonal">Ask for a personal idea</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+              </article>
+
+              <p class="privacy-footnote"><span class="privacy-lock" aria-hidden="true"></span><span data-i18n="privacy.localNote">Your check-ins are saved privately. Demo signal is never sent to AI.</span></p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view-panel" id="journalView" data-view-panel="journal" hidden>
+          <div class="page-heading"><div><p class="eyebrow" data-i18n="journal.eyebrow">Small moments add up</p><h1 data-i18n="journal.title">Your mood journal</h1><p class="page-subtitle" data-i18n="journal.subtitle">A private record of what you choose to notice.</p></div><button class="button button-secondary export-button" id="exportButton" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg><span data-i18n="journal.export">Export my data</span></button></div>
+          <div class="journal-stats">
+            <article class="stat-card"><span data-i18n="journal.statCount">Saved moments</span><strong id="journalCount">0</strong><small data-i18n="journal.statCountHint">including sample entries</small></article>
+            <article class="stat-card"><span data-i18n="journal.statCommon">Most common mood</span><strong id="journalCommonMood">—</strong><small data-i18n="journal.statCommonHint">from your saved moments</small></article>
+            <article class="stat-card"><span data-i18n="journal.statWeek">This week</span><strong id="journalWeekCount">0</strong><small data-i18n="journal.statWeekHint">check-ins in the last 7 days</small></article>
+          </div>
+          <article class="card journal-card">
+            <div class="journal-toolbar"><div class="journal-filters"><label class="sr-only" for="journalFilter" data-i18n="journal.filterLabel">Filter by mood</label><select id="journalFilter" class="select-control"><option value="all" data-i18n="filters.all">All moods</option><option value="calm" data-i18n="moods.calm">Calm</option><option value="focused" data-i18n="moods.focused">Focused</option><option value="uplifted" data-i18n="moods.uplifted">Uplifted</option><option value="stressed" data-i18n="moods.stressed">Stressed</option><option value="low" data-i18n="moods.low">Low energy</option><option value="anxious" data-i18n="moods.anxious">Anxious</option></select><label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="journalSearch" type="search" data-i18n-placeholder="journal.searchPlaceholder" placeholder="Search your notes"></label></div><button class="text-button text-danger" id="clearJournalButton" type="button" data-i18n="journal.clear">Clear history</button></div>
+            <div class="entry-list journal-list" id="journalList"></div>
+            <div class="empty-state" id="journalEmpty" hidden><span class="empty-orb" aria-hidden="true"></span><h3 id="journalEmptyTitle"></h3><p id="journalEmptyCopy"></p><button class="button button-primary" id="emptyCheckinBtn" type="button" data-i18n="journal.addCheckin">Add a check-in</button></div>
+          </article>
+          <p class="journal-note" data-i18n="journal.sampleNote">Example moments are clearly marked and can be deleted. Only your own check-ins are used for optional AI trend context.</p>
+        </section>
+
+        <section class="view-panel" id="coachView" data-view-panel="coach" hidden>
+          <div class="page-heading"><div><p class="eyebrow" data-i18n="coach.eyebrow">A thoughtful conversation</p><h1 data-i18n="coach.title">Your AI wellness coach</h1><p class="page-subtitle" data-i18n="coach.subtitle">Reflect, find patterns, and choose one small next step.</p></div><span class="model-pill"><span class="model-spark" aria-hidden="true"></span><span data-i18n="coach.modelLabel">Claude 5.5 Haiku</span></span></div>
+          <div class="coach-layout">
+            <div class="coach-main">
+              <article class="card action-card">
+                <div class="card-heading"><div><p class="eyebrow" data-i18n="coach.quickEyebrow">Start with a prompt</p><h2 data-i18n="coach.quickTitle">What would help right now?</h2></div></div>
+                <div class="quick-prompts">
+                  <button class="prompt-button" type="button" data-ai-action="analyze"><span class="prompt-symbol symbol-analysis" aria-hidden="true"></span><span data-i18n="coach.analyzeAction">Reflect on my latest check-in</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+                  <button class="prompt-button" type="button" data-ai-action="summary"><span class="prompt-symbol symbol-summary" aria-hidden="true"></span><span data-i18n="coach.summaryAction">Summarize my week</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+                  <button class="prompt-button" type="button" data-ai-action="daily"><span class="prompt-symbol symbol-summary" aria-hidden="true"></span><span data-i18n="coach.dailyAction">Summarize today’s check-ins</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+                  <button class="prompt-button" type="button" data-ai-action="patterns"><span class="prompt-symbol symbol-pattern" aria-hidden="true"></span><span data-i18n="coach.patternsAction">Compare check-in patterns</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+                  <button class="prompt-button" type="button" data-ai-action="tips"><span class="prompt-symbol symbol-tips" aria-hidden="true"></span><span data-i18n="coach.tipsAction">Suggest a grounding idea</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+                  <button class="prompt-button" type="button" data-ai-action="recommendations"><span class="prompt-symbol symbol-tips" aria-hidden="true"></span><span data-i18n="coach.recommendationsAction">Personalized recommendations</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+                </div>
+              </article>
+              <article class="card chat-card">
+                <div class="chat-header"><div><p class="eyebrow" data-i18n="chat.eyebrow">Private, on-demand AI</p><h2 data-i18n="chat.title">Talk it through</h2></div><button class="text-button" id="clearChatButton" type="button" data-i18n="chat.clear">Clear chat</button></div>
+                <div class="chat-welcome" id="chatWelcome"><span class="assistant-avatar" aria-hidden="true">M</span><div><strong data-i18n="chat.welcomeTitle">A calm place to begin</strong><p data-i18n="chat.welcomeCopy">Ask about a check-in, a pattern you notice, or a small way to care for yourself. This is reflection support, not a diagnosis.</p></div></div>
+                <div class="chat-messages" id="chatMessages" role="log" data-i18n-aria-label="chat.logLabel" aria-label="Conversation" aria-live="polite"></div>
+                <form class="chat-form" id="chatForm"><label class="sr-only" for="chatInput" data-i18n="chat.inputLabel">Your message</label><textarea id="chatInput" class="chat-input" rows="1" maxlength="1200" data-i18n-placeholder="chat.placeholder" placeholder="What’s on your mind?"></textarea><button class="send-button" id="sendChatButton" type="submit" data-i18n-aria-label="chat.send" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 16 7-16 7 3-7-3-7Z"/><path d="M7 12h13"/></svg></button></form>
+                <div class="chat-footer"><p id="chatStatus" role="status" aria-live="polite" data-i18n="chat.privacyHint">Your message and recent chat go to Claude when you send. Check-in totals are optional; notes and demo signal are excluded.</p><span class="chat-counter" id="chatCounter"></span></div>
+              </article>
+            </div>
+            <aside class="coach-side">
+              <article class="card coach-state-card">
+                <div class="coach-state-heading"><div><p class="eyebrow" data-i18n="coach.stateEyebrow">A check-in you chose</p><h2 data-i18n="coach.stateTitle">Your latest moment</h2></div><span class="coach-state-badge" data-i18n="coach.stateBadge">Self-report</span></div>
+                <p class="coach-state-mood" id="coachCurrentMood" aria-live="polite"></p>
+                <p class="coach-state-time" id="coachCurrentTime"></p>
+                <div class="coach-state-stats">
+                  <div><span data-i18n="coach.todayLabel">Today</span><strong id="coachTodayCount">0</strong></div>
+                  <div><span data-i18n="coach.weekLabel">Last 7 days</span><strong id="coachWeekCount">0</strong></div>
+                </div>
+                <p class="coach-state-disclaimer" data-i18n="coach.stateDisclaimer">No headset is connected. Brainwave values elsewhere in this app are simulated, not measurements.</p>
+                <button class="button button-secondary coach-state-action" id="coachCheckinBtn" type="button"><span data-i18n="coach.addCheckin">Add a check-in</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              </article>
+              <article class="card coach-context-card"><span class="context-icon" aria-hidden="true"><span></span><span></span></span><h2 data-i18n="coach.contextTitle">A little context</h2><p data-i18n="coach.contextCopy">When enabled, Claude receives anonymous totals from your saved check-ins to help notice broad patterns. Sample entries and private notes are never included.</p><button class="text-button" type="button" data-view="settings" data-i18n="coach.contextSettings">Review privacy settings</button></article>
+              <article class="card coach-safety-card"><p class="eyebrow" data-i18n="coach.gentleEyebrow">Keep it gentle</p><p data-i18n="coach.gentleCopy">Mood patterns can be useful reflections, not medical measurements. You’re the expert on your own experience.</p></article>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view-panel" id="settingsView" data-view-panel="settings" hidden>
+          <div class="page-heading"><div><p class="eyebrow" data-i18n="settings.eyebrow">Make this space yours</p><h1 data-i18n="settings.title">Settings & privacy</h1><p class="page-subtitle" data-i18n="settings.subtitle">Choose what MoodChroma remembers and what you share.</p></div></div>
+          <div class="settings-grid">
+            <article class="card settings-card"><p class="eyebrow" data-i18n="settings.preferencesEyebrow">Your experience</p><h2 data-i18n="settings.preferencesTitle">Personal preferences</h2>
+              <label class="setting-row" for="autoPaletteSettings"><span><strong data-i18n="settings.autoPaletteTitle">Adapt colors to my check-ins</strong><small data-i18n="settings.autoPaletteCopy">Let your saved mood guide the accent palette.</small></span><input id="autoPaletteSettings" class="switch-input" type="checkbox"><span class="switch-ui" aria-hidden="true"></span></label>
+              <label class="setting-row" for="demoSignalSettings"><span><strong data-i18n="settings.demoTitle">Show simulated signal</strong><small data-i18n="settings.demoCopy">A visual demo only; it does not read a headset.</small></span><input id="demoSignalSettings" class="switch-input" type="checkbox"><span class="switch-ui" aria-hidden="true"></span></label>
+            </article>
+            <article class="card settings-card"><p class="eyebrow" data-i18n="settings.aiEyebrow">AI, only when you ask</p><h2 data-i18n="settings.aiTitle">Claude sharing choices</h2>
+              <label class="setting-row" for="shareTrendsToggle"><span><strong data-i18n="settings.shareTitle">Include check-in totals</strong><small data-i18n="settings.shareCopy">Share anonymous counts from your own saved moods with AI.</small></span><input id="shareTrendsToggle" class="switch-input" type="checkbox"><span class="switch-ui" aria-hidden="true"></span></label>
+              <label class="setting-row" for="saveConversationsToggle"><span><strong data-i18n="settings.saveChatTitle">Remember chat on this account</strong><small data-i18n="settings.saveChatCopy">Turn off to keep conversation history only for this visit.</small></span><input id="saveConversationsToggle" class="switch-input" type="checkbox"><span class="switch-ui" aria-hidden="true"></span></label>
+              <div class="info-box"><span class="info-mark" aria-hidden="true">i</span><p data-i18n="settings.aiInfo">MoodChroma uses the Miniapps AI connection. Do not paste an Anthropic API key here; no secret key is stored in this page.</p></div>
+            </article>
+            <article class="card settings-card device-settings"><p class="eyebrow" data-i18n="settings.deviceEyebrow">Hardware & signal</p><h2 data-i18n="settings.deviceTitle">About headset support</h2><p data-i18n="settings.deviceCopy">This browser miniapp cannot keep an Android foreground service running or decode Muse, Emotiv, NeuroSky, or OpenBCI packets. The signal preview is simulated. Real EEG needs a native app with a device-specific Bluetooth driver.</p><button class="button button-secondary" id="openDeviceGuideBtn" type="button"><span data-i18n="settings.deviceButton">Read the connection note</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></article>
+            <article class="card settings-card android-guide-card"><p class="eyebrow" data-i18n="settings.androidEyebrow">Native app reference</p><h2 data-i18n="settings.androidTitle">Android APK setup</h2><p data-i18n="settings.androidCopy">A setup guide and Gradle template for a separate Android Studio project. This web miniapp cannot compile an APK.</p><button class="button button-secondary" id="openAndroidGuideBtn" type="button"><span data-i18n="settings.androidButton">Open the Android build guide</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></article>
+            <article class="card settings-card data-settings"><p class="eyebrow" data-i18n="settings.dataEyebrow">Your records</p><h2 data-i18n="settings.dataTitle">Manage your data</h2><p data-i18n="settings.dataCopy">Export a portable copy or remove your saved check-ins and conversation.</p><div class="data-actions"><button class="button button-secondary" id="settingsExportBtn" type="button" data-i18n="settings.exportButton">Export data</button><button class="button button-danger" id="settingsClearJournalBtn" type="button" data-i18n="settings.clearJournalButton">Clear check-ins</button><button class="button button-danger" id="settingsClearChatBtn" type="button" data-i18n="settings.clearChatButton">Clear chat</button></div></article>
+          </div>
+          <p class="settings-footer"><span class="privacy-lock" aria-hidden="true"></span><span data-i18n="settings.storageNote">Saved records use private Miniapps storage. If storage is unavailable, this visit still works but changes may not persist.</span></p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="app-dialog" id="deviceDialog" aria-labelledby="deviceDialogTitle">
+    <div class="dialog-header"><div><p class="eyebrow" data-i18n="deviceDialog.eyebrow">A clear note about hardware</p><h2 id="deviceDialogTitle" data-i18n="deviceDialog.title">What this preview can—and cannot—do</h2></div><button class="icon-button dialog-close" type="button" data-dialog-close="deviceDialog" data-i18n-aria-label="dialog.closeLabel" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="dialog-body"><p data-i18n="deviceDialog.copy">MoodChroma here is a browser wellness companion. It includes an honest simulated EEG visualization, a private check-in journal, color themes, and on-demand Claude reflections. It does not access your camera, microphone, Bluetooth EEG packets, or run after the page closes.</p><ul><li data-i18n="deviceDialog.pointOne">The Android code you shared needs a real project, manifest permissions, tested sensor classes, and model files before it can build.</li><li data-i18n="deviceDialog.pointTwo">Muse, Emotiv, NeuroSky, and OpenBCI use different protocols; a generic browser connection cannot safely decode them.</li><li data-i18n="deviceDialog.pointThree">For health or research use, validate the sensor pipeline and never treat mood estimates as a diagnosis.</li></ul></div>
+    <div class="dialog-actions"><button class="button button-primary" type="button" data-dialog-close="deviceDialog" data-i18n="dialog.gotIt">Got it</button></div>
+  </dialog>
+
+  <dialog class="app-dialog android-guide-dialog" id="androidGuideDialog" aria-labelledby="androidGuideTitle">
+    <div class="dialog-header"><div><p class="eyebrow" data-i18n="androidGuide.eyebrow">Native Android project</p><h2 id="androidGuideTitle" data-i18n="androidGuide.title">Build and install an APK</h2></div><button class="icon-button dialog-close" type="button" data-dialog-close="androidGuideDialog" data-i18n-aria-label="dialog.closeLabel" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="dialog-body android-guide-body">
+      <p data-i18n="androidGuide.intro">This page is a browser miniapp, not an Android project. Use this guide as a handoff to a separate Android Studio project; no APK is produced here.</p>
+      <div class="guide-callout" role="note"><strong data-i18n="androidGuide.noticeTitle">Important before you build</strong><p data-i18n="androidGuide.noticeCopy">The supplied snippets are a starting point, not a verified complete project. They reference additional Kotlin classes, resources, and model assets that are not present in this workspace. Android cannot guarantee 24/7 background operation or auto-start; modern versions limit camera and microphone use in background services.</p></div>
+      <h3 data-i18n="androidGuide.requirementsTitle">What you need</h3>
+      <ul class="guide-list"><li data-i18n="androidGuide.requirementOne">Android Studio, JDK 17, Android SDK 34, and the project's Gradle wrapper.</li><li data-i18n="androidGuide.requirementTwo">A complete native repo with root Gradle settings, manifest, source files, resources, and any trained .tflite model files.</li><li data-i18n="androidGuide.requirementThree">A real device and device-specific, tested Bluetooth drivers for EEG hardware; the web preview's signal is simulated.</li></ul>
+      <h3 data-i18n="androidGuide.stepsTitle">Build the native app</h3>
+      <ol class="guide-list guide-steps"><li data-i18n="androidGuide.stepOne">Open the native project root in Android Studio and sync Gradle. Confirm the app module uses namespace com.moodchroma.portable.</li><li data-i18n="androidGuide.stepTwo">Review the app/build.gradle template below and align minSdk, targetSdk, product flavors, dependencies, and signing with the actual source.</li><li data-i18n="androidGuide.stepThree">From the project root, run ./gradlew buildPortableApk (or ./gradlew assembleFullRelease if the custom task is not present). Use gradlew.bat on Windows.</li><li data-i18n="androidGuide.stepFour">Find the generated APK under app/build/outputs/apk/ and verify the exact variant before sharing.</li></ol>
+      <h3 data-i18n="androidGuide.installTitle">Install on a test device</h3>
+      <p data-i18n="androidGuide.installCopy">Enable USB debugging, connect the device, then run adb install -r path/to/app.apk. For sideloading, transfer the APK and allow installs from that file manager.</p>
+      <h3 data-i18n="androidGuide.safetyTitle">Review before distribution</h3>
+      <ul class="guide-list"><li data-i18n="androidGuide.safetyItemOne">The sample signing configuration points to the Android debug key; use a private release keystore and never commit its password.</li><li data-i18n="androidGuide.safetyItemTwo">A foreground service needs a visible notification and runtime permissions. Android OEMs can still stop background work; remove promises of guaranteed 24/7/autostart.</li><li data-i18n="androidGuide.safetyItemThree">Do not embed a personal Anthropic API key in an APK; client-side keys can be extracted. Use the platform AI connection or a secured backend.</li><li data-i18n="androidGuide.safetyItemFour">The provided native snippets include APIs and classes not in this web workspace; validate, test, and measure before making health or accuracy claims.</li></ul>
+      <details class="gradle-details">
+        <summary data-i18n="androidGuide.configTitle">Show the supplied app/build.gradle</summary>
+        <p data-i18n="androidGuide.configCopy">This is the configuration you supplied, preserved as a copyable template. It depends on matching root Gradle plugin versions, wrapper, sources, and resources.</p>
+        <div class="gradle-actions"><button class="button button-secondary button-small" id="copyGradleConfigBtn" type="button" data-i18n="androidGuide.copyConfig">Copy Gradle template</button><button class="button button-secondary button-small" id="downloadGradleConfigBtn" type="button" data-i18n="androidGuide.downloadConfig">Download template</button></div>
+        <pre class="gradle-code"><code id="androidGradleSample">plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.moodchroma.portable'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.moodchroma.portable"
+        minSdk 24  // Android 7.0 for wider compatibility
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        vectorDrawables {
+            useSupportLibrary true
+        }
+
+        // Enable multidex for large app
+        multiDexEnabled true
+
+        // Native libraries - include all ABIs for portability
+        ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+        }
+    }
+
+    signingConfigs {
+        release {
+            // For portable APK, use debug signing or create your own keystore
+            // Replace with your keystore details for production
+            storeFile file("debug.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true  // Enable code shrinking
+            shrinkResources true  // Remove unused resources
+
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+
+            signingConfig signingConfigs.release
+
+            // Optimize APK size
+            ndk {
+                debugSymbolLevel 'NONE'
+            }
+        }
+
+        debug {
+            applicationIdSuffix ".debug"
+            debuggable true
+            minifyEnabled false
+        }
+    }
+
+    // Build variants for different devices
+    flavorDimensions = ["version"]
+    productFlavors {
+        full {
+            dimension "version"
+            // Full version with all features
+        }
+
+        lite {
+            dimension "version"
+            // Lightweight version for older devices
+            minSdk 21
+            versionNameSuffix "-lite"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    buildFeatures {
+        compose true
+        buildConfig true
+    }
+
+    composeOptions {
+        kotlinCompilerExtensionVersion '1.5.3'
+    }
+
+    packaging {
+        resources {
+            excludes += '/META-INF/{AL2.0,LGPL2.1}'
+            excludes += '/META-INF/DEPENDENCIES'
+            excludes += '/META-INF/LICENSE'
+            excludes += '/META-INF/LICENSE.txt'
+            excludes += '/META-INF/license.txt'
+            excludes += '/META-INF/NOTICE'
+            excludes += '/META-INF/NOTICE.txt'
+            excludes += '/META-INF/notice.txt'
+            excludes += '/META-INF/ASL2.0'
+            excludes += '/META-INF/*.kotlin_module'
+        }
+    }
+
+    // Split APKs by ABI for smaller downloads (optional)
+    splits {
+        abi {
+            enable true
+            reset()
+            include 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+            universalApk true  // Generate universal APK too
+        }
+    }
+}
+
+dependencies {
+    // Core Android
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.6.2'
+    implementation 'androidx.activity:activity-compose:1.8.1'
+    implementation 'androidx.work:work-runtime-ktx:2.9.0'
+
+    // Compose
+    implementation platform('androidx.compose:compose-bom:2023.10.01')
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.ui:ui-graphics'
+    implementation 'androidx.compose.ui:ui-tooling-preview'
+    implementation 'androidx.compose.material3:material3'
+
+    // Coroutines
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3'
+
+    // CameraX for camera access
+    def camerax_version = "1.3.0"
+    implementation "androidx.camera:camera-core:$camerax_version"
+    implementation "androidx.camera:camera-camera2:$camerax_version"
+    implementation "androidx.camera:camera-lifecycle:$camerax_version"
+    implementation "androidx.camera:camera-view:$camerax_version"
+
+    // TensorFlow Lite for ML inference
+    implementation 'org.tensorflow:tensorflow-lite:2.14.0'
+    implementation 'org.tensorflow:tensorflow-lite-gpu:2.14.0'
+    implementation 'org.tensorflow:tensorflow-lite-support:0.4.4'
+
+    // ML Kit for face detection
+    implementation 'com.google.mlkit:face-detection:16.1.5'
+
+    // Permissions handling
+    implementation 'com.google.accompanist:accompanist-permissions:0.32.0'
+
+    // Preferences DataStore
+    implementation 'androidx.datastore:datastore-preferences:1.0.0'
+
+    // JSON serialization
+    implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.0'
+
+    // Encryption
+    implementation 'androidx.security:security-crypto:1.1.0-alpha06'
+
+    // Multidex
+    implementation 'androidx.multidex:multidex:2.0.1'
+
+    // Testing
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    androidTestImplementation platform('androidx.compose:compose-bom:2023.10.01')
+    androidTestImplementation 'androidx.compose.ui:ui-test-junit4'
+
+    // Debug
+    debugImplementation 'androidx.compose.ui:ui-tooling'
+    debugImplementation 'androidx.compose.ui:ui-test-manifest'
+}
+
+// Task to generate universal APK
+android.applicationVariants.all { variant -&gt;
+    if (variant.name == "fullRelease") {
+        variant.outputs.all { output -&gt;
+            outputFileName = "MoodChroma-${variant.versionName}-${variant.buildType.name}.apk"
+        }
+    }
+}
+
+// Build instructions task
+tasks.register('buildPortableApk') {
+    group = 'build'
+    description = 'Build portable APK for sideloading'
+
+    dependsOn 'assembleFullRelease'
+
+    doLast {
+        println """
+        ===============================================
+        MoodChroma Portable APK Built Successfully!
+        ===============================================
+
+        APK Location:
+        app/build/outputs/apk/full/release/
+
+        Installation Instructions:
+        1. Enable "Install from Unknown Sources" on your Android device
+        2. Transfer the APK to your device
+        3. Tap the APK file to install
+        4. Grant requested permissions
+        5. The app will auto-start on device boot
+
+        Features:
+        ✓ Self-launching on boot
+        ✓ Runs in background
+        ✓ Persistent foreground service
+        ✓ Auto-restarts if killed
+        ✓ Works without Google Play Services
+
+        ===============================================
+        """
+    }
+}</code></pre>
+      </details>
+    </div>
+    <div class="dialog-actions"><button class="button button-primary" type="button" data-dialog-close="androidGuideDialog" data-i18n="dialog.gotIt">Got it</button></div>
+  </dialog>
+
+  <dialog class="app-dialog confirm-dialog" id="clearDialog" aria-labelledby="clearDialogTitle">
+    <div class="dialog-header"><div><p class="eyebrow" data-i18n="dialog.confirmEyebrow">This can’t be undone</p><h2 id="clearDialogTitle" data-i18n="dialog.clearTitle">Clear saved check-ins?</h2></div><button class="icon-button dialog-close" type="button" data-dialog-close="clearDialog" data-i18n-aria-label="dialog.closeLabel" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="dialog-body"><p data-i18n="dialog.clearCopy">This removes every journal entry, including the sample moments. Your journal will stay empty until you add a new check-in.</p></div>
+    <div class="dialog-actions"><button class="button button-secondary" type="button" data-dialog-close="clearDialog" data-i18n="dialog.cancel">Keep them</button><button class="button button-danger" id="confirmClearJournalBtn" type="button" data-i18n="dialog.clearAction">Clear history</button></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
