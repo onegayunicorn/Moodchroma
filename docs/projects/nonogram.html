@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#28594f">
+<title>Monochrome Nonogram · MoodChroma Workspace</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">M</span><span>MoodChroma Workspace</span></a><div class="top-actions"><a class="quiet-link" href="../index.html">All projects</a><button class="install-button" id="installButton" type="button" hidden>Install dashboard</button></div></header>
+<main class="container"><nav class="breadcrumb" aria-label="Project navigation"><a href="../index.html">All projects</a><span aria-hidden="true">/</span><span>Monochrome Nonogram</span></nav><section class="detail-hero"><p class="eyebrow">Logic puzzle workspace</p><h1>Monochrome Nonogram</h1><p class="lede">A Yarn workspaces starter for the web, mobile, API, and shared monochrome puzzle utilities.</p><div class="hero-meta"><span>Archive monochrome-nonogram.zip · 43 files · 28.3 KB · branch main</span><a href="https://github.com/onegayunicorn/Moodchroma" target="_blank" rel="noopener noreferrer">Open source repository</a></div></section><section class="content-grid"><article class="content-card readme-card"><div class="section-heading"><p class="eyebrow">From the ZIP</p><h2>Project README</h2></div><div class="markdown-content"><h2>Monochrome Nonogram</h2>
+<p>A Yarn-workspaces monorepo starter for a monochrome picture-logic puzzle:</p>
+<ul>
+<li><code>apps/backend</code>: Express, Prisma and PostgreSQL API</li>
+<li><code>apps/web</code>: Next.js web client with Redux Toolkit</li>
+<li><code>apps/mobile</code>: Expo / React Native client with Redux Toolkit</li>
+<li><code>packages/ui</code>: shared game types and puzzle utilities</li>
+<li><code>packages/config</code>: shared TypeScript configuration</li>
+</ul>
+<h3>Requirements</h3>
+<ul>
+<li>Node.js 20 LTS</li>
+<li>Yarn Classic 1.22+ (the repository is configured for <code>node-modules</code>)</li>
+<li>Docker Engine + Docker Compose for PostgreSQL (optional for local in-memory-independent UI work)</li>
+</ul>
+<h3>Quick start</h3>
+<pre><code>corepack enable
+yarn install
+cp apps/backend/.env.example apps/backend/.env
+docker compose up -d db
+yarn db:generate
+yarn db:migrate
+yarn dev</code></pre>
+<p>Open the web app at http://localhost:3000 and the API at http://localhost:4000/api/health.</p>
+<p>Run mobile separately:</p>
+<pre><code>yarn dev:mobile</code></pre>
+<p>Set <code>EXPO_PUBLIC_API_URL</code> in <code>apps/mobile/.env</code> to the backend address reachable from your phone.</p>
+<p>For Android emulator use <code>http://10.0.2.2:4000</code>; for a physical phone use your computer&#39;s LAN IP.</p>
+<h3>Useful commands</h3>
+<pre><code>yarn typecheck
+yarn test
+yarn build
+docker compose down</code></pre>
+<h3>Notes</h3>
+<ul>
+<li>The original pasted terminal transcript ended partway through <code>docker-compose.yml</code> and contained shell-prompt fragments, interleaved text, and failed directory writes. This archive is a clean reconstruction of the intended project, not a byte-for-byte recovery of a completed script.</li>
+<li>Database credentials in the local Compose file are development-only. Change them before any deployment.</li>
+<li>The UI includes a playable sample puzzle. The API stores users and puzzle definitions; authentication, production migrations, deployment secrets and full mobile store configuration are intentionally left for later work.</li>
+</ul></div></article><aside class="content-card file-card"><div class="section-heading"><p class="eyebrow">Source inventory</p><h2>Files in the archive</h2></div><p class="file-count">43 files listed from the ZIP.</p><ul class="file-list"><li><code>monochrome-nonogram/.github/workflows/ci.yml</code></li><li><code>monochrome-nonogram/.gitignore</code></li><li><code>monochrome-nonogram/.yarnrc.yml</code></li><li><code>monochrome-nonogram/apps/backend/.env.example</code></li><li><code>monochrome-nonogram/apps/backend/Dockerfile</code></li><li><code>monochrome-nonogram/apps/backend/package.json</code></li><li><code>monochrome-nonogram/apps/backend/prisma/schema.prisma</code></li><li><code>monochrome-nonogram/apps/backend/src/health.test.js</code></li><li><code>monochrome-nonogram/apps/backend/src/index.ts</code></li><li><code>monochrome-nonogram/apps/backend/tsconfig.json</code></li><li><code>monochrome-nonogram/apps/mobile/.env.example</code></li><li><code>monochrome-nonogram/apps/mobile/app.json</code></li><li><code>monochrome-nonogram/apps/mobile/package.json</code></li><li><code>monochrome-nonogram/apps/mobile/src/App.tsx</code></li><li><code>monochrome-nonogram/apps/mobile/src/app/HomeScreen.tsx</code></li><li><code>monochrome-nonogram/apps/mobile/src/store/gameSlice.ts</code></li><li><code>monochrome-nonogram/apps/mobile/src/store/store.ts</code></li><li><code>monochrome-nonogram/apps/mobile/tsconfig.json</code></li><li><code>monochrome-nonogram/apps/web/.env.example</code></li><li><code>monochrome-nonogram/apps/web/Dockerfile</code></li><li><code>monochrome-nonogram/apps/web/next-env.d.ts</code></li><li><code>monochrome-nonogram/apps/web/next.config.mjs</code></li><li><code>monochrome-nonogram/apps/web/package.json</code></li><li><code>monochrome-nonogram/apps/web/pages/_app.tsx</code></li><li><code>monochrome-nonogram/apps/web/pages/index.tsx</code></li><li><code>monochrome-nonogram/apps/web/store/gameSlice.ts</code></li><li><code>monochrome-nonogram/apps/web/store/store.ts</code></li><li><code>monochrome-nonogram/apps/web/styles/globals.css</code></li><li><code>monochrome-nonogram/apps/web/tsconfig.json</code></li><li><code>monochrome-nonogram/docker-compose.yml</code></li><li><code>monochrome-nonogram/docs/ARCHITECTURE.md</code></li><li><code>monochrome-nonogram/docs/DEVELOPMENT.md</code></li><li><code>monochrome-nonogram/lerna.json</code></li><li><code>monochrome-nonogram/package.json</code></li><li><code>monochrome-nonogram/packages/config/.eslintrc.cjs</code></li><li><code>monochrome-nonogram/packages/config/package.json</code></li><li><code>monochrome-nonogram/packages/config/tsconfig.json</code></li><li><code>monochrome-nonogram/packages/ui/package.json</code></li><li><code>monochrome-nonogram/packages/ui/src/index.ts</code></li><li><code>monochrome-nonogram/packages/ui/tsconfig.json</code></li><li><code>monochrome-nonogram/README.md</code></li><li><code>monochrome-nonogram/scripts/bootstrap.sh</code></li><li><code>monochrome-nonogram/tsconfig.base.json</code></li></ul></aside></section><a class="back-link" href="../index.html">← Back to all projects</a></main>
+<footer class="footer"><span>Project reference pages generated from repository ZIPs.</span><a href="https://github.com/onegayunicorn/Moodchroma" target="_blank" rel="noopener noreferrer">onegayunicorn/Moodchroma</a></footer>
+</body>
+</html>
